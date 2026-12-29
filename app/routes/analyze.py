@@ -1,6 +1,6 @@
 from fastapi import APIRouter, File, Form, UploadFile, HTTPException
 
-from app.services.analyzer import analyze_cv
+from app.monitoring import analyze_and_log
 
 
 router = APIRouter()
@@ -28,9 +28,10 @@ async def analyze(
         )
 
     try:
-        result = analyze_cv(
+        result = analyze_and_log(
             cv.file,
-            job_description
+            job_description,
+            source="api"
         )
 
         return result

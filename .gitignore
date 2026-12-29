@@ -18,3 +18,4 @@ notebooks/tmp_trainer/
 # Caches
 .cache/
 *.log
+.streamlit/secrets.toml
